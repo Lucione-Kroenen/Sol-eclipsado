@@ -28,7 +28,7 @@
    <children>
       <ImageView fitHeight="280.0" fitWidth="565.0" pickOnBounds="true" GridPane.columnSpan="2">
          <image>
-            <Image url="@../../../../../../../../Desktop/solEclipsado.jpg" />
+            <Image url="@solEclipsado.jpg" />
          </image></ImageView>
       <Button fx:id="startButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onStartGame" style="-fx-background-color: #460e2b;" text="COMENZAR" textAlignment="CENTER" textFill="#ff8274" GridPane.columnSpan="3" GridPane.rowIndex="1">
          <font>
