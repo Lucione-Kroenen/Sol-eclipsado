@@ -2,3 +2,4 @@ module:com.example.soleclipsado
 com.example.soleclipsado
 com.example.soleclipsado.controllers
 com.example.soleclipsado.models
+com.example.soleclipsado.views

@@ -88,7 +88,7 @@ public class GameController {
                 alertBox.showAlertBox(
                         "PISTA DEL SOL",
                         "Una luz ha aparecido!",
-                        "Se revelo una letra. Te quedan " + game.getRemaininHints() + " pistas."
+                        "Se revelo una letra. Te quedan " + game.getRemainingHints() + " pistas."
                 );
 
                 checkGameStatus();

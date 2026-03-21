@@ -8,12 +8,15 @@ import java.util.ArrayList;
  * @author Salomon Jimenez Arias
  * @version 1.0
  */
-
 public class Game {
 
+    /** Instancia encargada de la logica de la palabra oculta. */
     private MisteryWord misteryWord;
+    /** Instancia encarga del contador de errores que se muestran en etapas del Eclipse. */
     private SolEclipsado solEclipsado;
+    /** Contador de pistas utlizadas en la partida actual */
     private int hintsUsed = 0;
+    /** Limite maximo de pistas permitidas por sesion de juego. */
     private final int MAX_HINTS = 3;
 
     /**
@@ -27,9 +30,9 @@ public class Game {
 
     /**
      * Procesa el intento del jugador al ingresar una letra.
-     * Si la letra no existe, avanza el estado del Eclipse.
+     * Si la letra no es la correcta, el Eclipse avanzara.
      * @param letter La letra ingresada desde la interfaz.
-     * @return true Si la letra fue correcta, false Si ha fallado.
+     * @return {@code true} si la letra pertenece a la palabra, {@code false} si es un fallo.
      */
     public boolean playTurn(char letter) {
         boolean isHit = misteryWord.checkLetter(letter);
@@ -39,33 +42,49 @@ public class Game {
         return isHit;
     }
 
+    /**
+     * @return El nivel actual del Eclipse(para actualizar las imagenes de la etapa).
+     */
     public int getEclipseLevel() {
         return solEclipsado.getCurrentLevel();
     }
 
     /**
-     * @return El estado actual de la palabra, utilizara raya al piso " _ " y las letras adivinadas.
+     * Obtiene la representacion de la palabra en la interfaz.
+     * @return Cadena formada con guiones bajos " _ " y las letras adivinadas.
      */
     public String getDisplayWord() {
         return misteryWord.getDisplayString();
     }
 
     /**
-     * Indicar si el juego ha termando, por medio de la victoria o derrota.
-     * @return true Si el sol se eclipso totalmente o si se adivino la palabra.
+     * Indicar si el juego ha termando, por medio de las etapas del Eclipse.
+     * @return {@code true} Si el eclipse es total, {@code false} caso contrario.
      */
     public boolean isFullEclipse() {
         return solEclipsado.isFullEclipse() || misteryWord.isWordComplete();
     }
 
+    /**
+     * Indica si el juego finalizo por adivinar la palabra oculta.
+     * @return {@code true} si la palabra ha sido descubierta.
+     */
     public boolean isWordComplete() {
         return misteryWord.isWordComplete();
     }
 
+    /**
+     * @return Obtener la palabra secreta original para mostrarla en la solucion final.
+     */
     public String getSecretWord() {
         return misteryWord.getSecret();
     }
 
+    /**
+     * Revela una letra de la palabra oculta.
+     * Consume una unidad del contado de pistas SI el limite no ha sido alcanzado.
+     * @return {@code true} si se dio una pista. {@code false} si se agotaron las pitas.
+     */
     public boolean getHint() {
         if (hintsUsed < MAX_HINTS && !misteryWord.isWordComplete()) {
             misteryWord.revealRandomLetter();
@@ -76,7 +95,10 @@ public class Game {
         return false;
     }
 
-    public int getRemaininHints() {
+    /**
+     * @return Cantidad de pistas disponibles.
+     */
+    public int getRemainingHints() {
         return MAX_HINTS - hintsUsed;
     }
 
