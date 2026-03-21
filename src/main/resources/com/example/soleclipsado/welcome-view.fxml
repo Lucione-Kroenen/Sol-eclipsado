@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" style="-fx-background-color: #31051e;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.soleclipsado.controllers.WelcomeController">
+  <columnConstraints>
+    <ColumnConstraints fillWidth="false" halignment="CENTER" hgrow="SOMETIMES" maxWidth="614.0" minWidth="0.0" prefWidth="400.0" />
+    <ColumnConstraints fillWidth="false" halignment="CENTER" hgrow="SOMETIMES" maxWidth="401.0" minWidth="264.0" prefWidth="400.0" />
+      <ColumnConstraints />
+  </columnConstraints>
+  <rowConstraints>
+    <RowConstraints maxHeight="365.0" minHeight="10.0" prefHeight="364.0" valignment="CENTER" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="227.0" minHeight="0.0" prefHeight="66.0" />
+    <RowConstraints maxHeight="192.0" minHeight="10.0" prefHeight="35.0" />
+      <RowConstraints maxHeight="240.0" minHeight="10.0" prefHeight="75.0" vgrow="SOMETIMES" />
+      <RowConstraints maxHeight="340.0" minHeight="10.0" prefHeight="210.0" vgrow="SOMETIMES" />
+      <RowConstraints maxHeight="258.0" minHeight="10.0" prefHeight="18.0" vgrow="SOMETIMES" />
+  </rowConstraints>
+   <children>
+      <ImageView fitHeight="280.0" fitWidth="565.0" pickOnBounds="true" GridPane.columnSpan="2">
+         <image>
+            <Image url="@../../../../../../../../Desktop/solEclipsado.jpg" />
+         </image></ImageView>
+      <Button fx:id="startButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onStartGame" style="-fx-background-color: #460e2b;" text="COMENZAR" textAlignment="CENTER" textFill="#ff8274" GridPane.columnSpan="3" GridPane.rowIndex="1">
+         <font>
+            <Font name="Montserrat SemiBold" size="20.0" />
+         </font>
+         <padding>
+            <Insets bottom="10.0" left="220.0" right="220.0" top="10.0" />
+         </padding>
+      </Button>
+      <Button fx:id="addButton" mnemonicParsing="false" onAction="#onAddWord" prefHeight="35.0" prefWidth="162.0" style="-fx-background-color: #460e2b;" text="AGREGAR" textFill="#ff8274" GridPane.rowIndex="2">
+         <font>
+            <Font name="Montserrat SemiBold" size="18.0" />
+         </font>
+      </Button>
+      <Button fx:id="deleteButton" mnemonicParsing="false" onAction="#onDeleteWord" prefHeight="35.0" prefWidth="163.0" style="-fx-background-color: #460e2b;" text="ELIMINAR" textFill="#ff8274" GridPane.columnIndex="1" GridPane.rowIndex="2">
+         <font>
+            <Font name="Montserrat SemiBold" size="18.0" />
+         </font>
+      </Button>
+      <TextField fx:id="registerWord" alignment="CENTER" prefHeight="20.0" prefWidth="565.0" promptText="REGISTRAR PALABRA" GridPane.columnSpan="2" GridPane.rowIndex="3">
+         <font>
+            <Font name="Montserrat Thin" size="18.0" />
+         </font>
+         <padding>
+            <Insets bottom="20.0" left="160.0" right="160.0" top="20.0" />
+         </padding>
+      </TextField>
+      <ListView fx:id="registerWords" prefHeight="152.0" prefWidth="565.0" style="-fx-background-color: #460e2b; -fx-background-radius: 5; -fx-border-radius: 5;" GridPane.columnSpan="2" GridPane.rowIndex="4">
+         <GridPane.margin>
+            <Insets />
+         </GridPane.margin>
+      </ListView>
+   </children>
+</GridPane>
